@@ -286,13 +286,6 @@ strong { font-weight: 600; }
   .chip-price { right: -6px; }
 }
 
-/* ---------- Ticker ---------- */
-.ticker { background: var(--gold-400); color: var(--maroon-800); overflow: hidden; border-block: 1px solid rgba(118, 10, 10, .25); }
-.ticker-track { display: flex; width: max-content; animation: ticker 42s linear infinite; }
-.ticker span { font-family: var(--font-display); font-size: 1.2rem; padding: 12px 22px; white-space: nowrap; display: inline-flex; align-items: center; gap: 44px; }
-.ticker span::after { content: "✦"; font-size: .8rem; color: var(--maroon-600); }
-@keyframes ticker { to { transform: translateX(-50%); } }
-
 /* ---------- Sections ---------- */
 .section { padding-block: clamp(64px, 9vw, 120px); }
 .section-head { text-align: center; max-width: 720px; margin: 0 auto clamp(32px, 5vw, 56px); }
@@ -638,7 +631,6 @@ dialog { border: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .ticker-track { animation: none; }
 }
 
 /* Mobile: featured dishes as a swipeable row */
