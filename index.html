@@ -383,7 +383,13 @@
           </div>
         </div>
 
-        <div class="rv-row" id="testimonials" hidden><!-- rendered from assets/js/reviews-data.js --></div>
+        <div class="rv-wrap" id="rv-wrap">
+          <div class="rv-row" id="testimonials" hidden><!-- rendered from assets/js/reviews-data.js --></div>
+          <div class="rv-nav" id="rv-nav" hidden>
+            <button type="button" class="rv-btn" data-dir="-1" aria-label="मागील अभिप्राय" data-i18n-aria="rvPrev"><svg class="icon" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="rv-btn" data-dir="1" aria-label="पुढील अभिप्राय" data-i18n-aria="rvNext"><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
 
         <div class="g-insights" id="g-insights" hidden>
           <div class="gi-card gi-praise reveal">

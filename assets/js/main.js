@@ -246,8 +246,31 @@
     const list = REVIEWS.filter((r) => r && r.name && r.text);
     box.hidden = list.length === 0;
     if (!list.length) return;
-    box.innerHTML = list.map((r, k) => rvCardHTML({ ...r, text: t(r.text) }, k, "rv")).join("");
-    requestAnimationFrame(() => wireReadMore(box));
+    box.innerHTML = list.map((r, k) => rvCardHTML({ ...r, text: t(r.text), date: t(r.date) }, k, "rv")).join("");
+    requestAnimationFrame(() => { wireReadMore(box); updateRvNav(); });
+  }
+  // prev/next arrows for the review row, shown only when it overflows
+  function updateRvNav() {
+    const row = $("#testimonials"), nav = $("#rv-nav");
+    if (!row || !nav) return;
+    const over = !row.hidden && row.scrollWidth > row.clientWidth + 4;
+    nav.hidden = !over;
+    if (!over) return;
+    const [prev, next] = $$(".rv-btn", nav);
+    prev.disabled = row.scrollLeft <= 4;
+    next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+  }
+  function initRvNav() {
+    const row = $("#testimonials"), nav = $("#rv-nav");
+    if (!row || !nav) return;
+    nav.addEventListener("click", (e) => {
+      const b = e.target.closest(".rv-btn"); if (!b) return;
+      const card = $(".rv-card", row);
+      const step = card ? card.getBoundingClientRect().width + 18 : row.clientWidth * 0.8;
+      row.scrollBy({ left: step * Number(b.dataset.dir), behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    row.addEventListener("scroll", updateRvNav, { passive: true });
+    window.addEventListener("resize", updateRvNav);
   }
 
 
@@ -471,6 +494,8 @@
     applyLang();
     initReveal();
     initGoogleReviews();
+    initRvNav();
+    updateRvNav();
     setInterval(updateOpenStatus, 60 * 1000);
   }
 

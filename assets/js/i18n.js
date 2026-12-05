@@ -80,6 +80,8 @@ window.SURUCHI_I18N = {
     ratingWrite: "Leave a review",
     topbarRead: "Read reviews",
     gReviewsTitle: "Top reviews on Google",
+    rvPrev: "Previous reviews",
+    rvNext: "Next reviews",
     giPraise: "What guests say",
     gReviewsAll: "See all reviews",
 
