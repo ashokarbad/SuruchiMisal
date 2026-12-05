@@ -80,6 +80,9 @@ window.SURUCHI_I18N = {
     ratingWrite: "Leave a review",
     topbarRead: "Read reviews",
     gReviewsTitle: "Top reviews on Google",
+    giBreakdown: "Rating breakdown",
+    giTopics: "Most mentioned",
+    giPraise: "What guests say",
     gReviewsAll: "See all reviews",
 
     contactKicker: "Visit us today",
@@ -107,6 +110,10 @@ window.SURUCHI_I18N = {
     mr: {
       ask: "विचारा",
       readMore: "आणखी वाचा",
+      giNote: (d) => `Google Maps वरील ग्राहक अभिप्रायांचा आमच्या शब्दांतील सारांश (${d} पर्यंत).`,
+      giReadAll: "पूर्ण अभिप्राय Google वर वाचा",
+      starsCount: (st, n) => `${st} स्टार: ${n} अभिप्राय`,
+      mentions: (n) => `${n} उल्लेख`,
       readLess: "कमी दाखवा",
       starsAria: (n) => `५ पैकी ${n} स्टार`,
       topbarAria: (r, n) => `Google रेटिंग ${r}, ${n}+ अभिप्राय. अभिप्राय पाहा`,
@@ -129,6 +136,10 @@ window.SURUCHI_I18N = {
     en: {
       ask: "Ask",
       readMore: "Read more",
+      giNote: (d) => `Summary of guest reviews on Google Maps, in our own words (as of ${d}).`,
+      giReadAll: "Read the full reviews on Google",
+      starsCount: (st, n) => `${st} stars: ${n} reviews`,
+      mentions: (n) => `${n} mentions`,
       readLess: "Show less",
       starsAria: (n) => `${n} out of 5 stars`,
       topbarAria: (r, n) => `Google rating ${r}, ${n}+ reviews. See reviews`,

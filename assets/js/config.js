@@ -65,6 +65,31 @@ window.SURUCHI_CONFIG = {
     rating: 4.6,
     reviewCount: 580,
 
+    // Star breakdown and most-mentioned topics, as shown on the Google listing
+    // (checked 5 Dec 2026). Update occasionally; leave empty to hide.
+    breakdown: { 5: 466, 4: 62, 3: 16, 2: 8, 1: 28 },
+    topics: [
+      { mr: "मिसळ", en: "Misal", count: 137 },
+      { mr: "वडापाव", en: "Vada pav", count: 24 },
+      { mr: "बटाटा भजी", en: "Batata bhaji", count: 15 },
+      { mr: "सोलकढी", en: "Solkadhi", count: 7 },
+      { mr: "वडा सॅम्पल", en: "Vada sample", count: 4 },
+      { mr: "मँगो लस्सी", en: "Mango lassi", count: 4 },
+      { mr: "बन मस्का", en: "Bun maska", count: 3 }
+    ],
+    // What reviewers praise most, summarised in our own words (not quotes).
+    highlights: [
+      { icon: "flame", mr: { t: "झणझणीत, पण संतुलित मिसळ", d: "अनेक ग्राहक मिसळीतील तिखटपणा आणि चवीच्या परफेक्ट समतोलाचं कौतुक करतात." },
+        en: { t: "Fiery yet balanced misal", d: "Many guests praise how the misal balances heat and flavour." } },
+      { icon: "heart", mr: { t: "आपुलकीची सेवा", d: "मालक आणि स्टाफच्या नम्र, तत्पर सेवेचा उल्लेख वारंवार होतो." },
+        en: { t: "Warm, quick service", d: "The humble owner and friendly staff come up again and again." } },
+      { icon: "shield", mr: { t: "स्वच्छ, हवेशीर जागा", d: "स्वच्छतेचं आणि मोकळ्या वातावरणाचं कौतुक; काहींना जुनी मराठी गाणीही आवडली." },
+        en: { t: "Clean, airy space", d: "Guests note the hygiene and open, airy feel; some even mention the old Marathi songs." } },
+      { icon: "bowl", mr: { t: "कुटुंबासोबत नाश्त्यासाठी", d: "मित्र-परिवारासोबत मिसळ आणि नाश्त्यासाठी आवडतं ठिकाण." },
+        en: { t: "Family breakfast favourite", d: "A go-to spot for misal and breakfast with family and friends." } }
+    ],
+    checkedOn: { mr: "५ डिसेंबर २०२६", en: "5 Dec 2026" },
+
     // ---- Live "top reviews" via Google Places API (official, with attribution) ----
     // 1. Google Cloud console → enable "Maps JavaScript API" and "Places API (New)".
     // 2. Create an API key. Restrict it: HTTP referrers = https://ashokarbad.github.io/*
