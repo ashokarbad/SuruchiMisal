@@ -655,14 +655,38 @@ strong { font-weight: 600; }
 .rating-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 @media (min-width: 760px) { .rating-card { grid-template-columns: 300px 1fr; } }
 
-.testimonials { display: grid; gap: 18px; margin-top: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.testimonials[hidden] { display: none; }
-.t-card { background: #fff; border-radius: var(--radius-lg); padding: 24px; border: 1px solid rgba(118, 10, 10, .08); box-shadow: var(--shadow-sm); }
-.t-card .star { color: var(--cream-300); width: 18px; height: 18px; }
-.t-card .star.full { color: #e9a900; }
-.t-card blockquote { margin: 10px 0 14px; color: var(--brown-900); }
-.t-card figcaption { display: flex; flex-direction: column; color: var(--maroon-700); }
-.t-card figcaption span { color: var(--brown-700); font-size: .9rem; }
+/* Review cards row (manual + live Google reviews) */
+.rv-row {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 18px; margin-top: clamp(28px, 4vw, 40px);
+  overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 16px; scrollbar-width: thin; scrollbar-color: var(--gold-600) transparent;
+}
+.rv-row[hidden] { display: none; }
+@media (min-width: 700px) { .rv-row { grid-auto-columns: calc((100% - 18px) / 2); } }
+@media (min-width: 1100px) { .rv-row { grid-auto-columns: calc((100% - 3 * 18px) / 4); } }
+.rv-card {
+  scroll-snap-align: start; display: flex; flex-direction: column; margin: 0; padding: 30px 28px 24px; border-radius: 24px; color: var(--cream-50);
+  background: radial-gradient(400px 220px at 0% 0%, rgba(248, 216, 0, .07), transparent 70%), linear-gradient(160deg, #4b0808, #2a0404);
+  border: 1px solid rgba(248, 216, 0, .16); box-shadow: 0 18px 40px -24px rgba(42, 4, 4, .8);
+  transition: border-color .3s, transform .3s var(--ease);
+}
+.rv-card:hover { border-color: rgba(248, 216, 0, .5); transform: translateY(-4px); }
+.rv-card .stars { display: inline-flex; gap: 4px; margin: 0 0 18px; }
+.rv-card .star { width: 19px; height: 19px; color: rgba(255, 255, 255, .18); }
+.rv-card .star.full { color: #e2b33c; }
+.rv-text {
+  flex: 1; margin: 0; font-family: var(--font-display); font-size: 1.22rem; line-height: 1.65; color: var(--cream-50);
+  display: -webkit-box; -webkit-line-clamp: 7; line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden;
+}
+.rv-card.is-open .rv-text { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+.rv-more { align-self: flex-start; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--gold-300); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.rv-foot { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(248, 216, 0, .14); }
+.rv-avatar { line-height: 1; padding-top: .08em; display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; object-fit: cover; line-height: 1;
+  background: linear-gradient(145deg, var(--gold-300), var(--gold-600)); color: var(--maroon-900); font-weight: 700; font-size: 1.25rem; }
+.rv-foot > span { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+.rv-foot strong { font-weight: 600; color: var(--cream-50); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-foot strong a { color: inherit; text-decoration: none; }
+.rv-foot strong a:hover { text-decoration: underline; }
+.rv-foot small { color: rgba(255, 246, 228, .6); font-size: .9rem; }
 
 /* Google rating insights */
 .g-insights { display: grid; gap: 18px; max-width: 1080px; margin: clamp(28px, 4vw, 40px) auto 0; }
@@ -685,26 +709,6 @@ strong { font-weight: 600; }
 .g-reviews-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 16px; }
 .g-reviews-head h3 { font-family: var(--font-display); color: var(--maroon-800); font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
 .g-all { display: inline-flex; align-items: center; gap: 6px; color: var(--maroon-700); font-weight: 600; text-underline-offset: 3px; }
-.g-grid { display: grid; gap: 16px; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.g-card {
-  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 20px; border-radius: var(--radius-lg);
-  background: #fff; border: 1px solid rgba(118, 10, 10, .1); box-shadow: var(--shadow-sm);
-}
-.g-card::before { content: "\201C"; position: absolute; top: 4px; right: 18px; font-family: var(--font-display); font-size: 4.2rem; line-height: 1; color: var(--gold-600); opacity: .25; pointer-events: none; }
-.g-author { display: flex; align-items: center; gap: 12px; }
-.g-author img, .g-initial { width: 44px; height: 44px; border-radius: 50%; flex: none; object-fit: cover; }
-.g-initial { display: grid; place-items: center; line-height: 1; background: var(--maroon-700); color: var(--gold-300); font-weight: 600; font-size: 1.1rem; }
-.g-author > span { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-.g-author strong { color: var(--maroon-800); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.g-author strong a { color: inherit; text-decoration: none; }
-.g-author strong a:hover { text-decoration: underline; }
-.g-author small { color: var(--brown-700); font-size: .85rem; }
-.g-card .stars { display: inline-flex; gap: 2px; margin: 0; }
-.g-card .star { width: 18px; height: 18px; color: var(--cream-300); }
-.g-card .star.full { color: #fbbc04; }
-.g-text { margin: 0; color: var(--brown-900); display: -webkit-box; -webkit-line-clamp: 6; line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-.g-card.is-open .g-text { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
-.g-more { align-self: flex-start; border: 0; padding: 0; background: none; color: var(--maroon-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .g-attrib { margin: 12px 2px 0; text-align: right; font-family: Roboto, Arial, sans-serif; font-size: .8rem; color: #5e5e5e; }
 
 /* ---------- Contact ---------- */

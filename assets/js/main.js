@@ -213,23 +213,43 @@
   }
 
   // ---------- reviews ----------
+  // Shared review card (manual reviews and live Google reviews)
+  function rvCardHTML(r, k, prefix) {
+    const rating = Math.max(0, Math.min(5, Math.round(r.rating || 0)));
+    const stars = Array.from({ length: 5 }, (_, n) => `<svg class="icon star ${n < rating ? "full" : ""}"><use href="#i-star"/></svg>`).join("");
+    const nm = r.name || "";
+    const nameHTML = r.uri ? `<a href="${esc(r.uri)}" target="_blank" rel="noopener">${esc(nm)}</a>` : esc(nm);
+    const avatar = r.photo
+      ? `<img class="rv-avatar" src="${esc(r.photo)}" alt="" width="52" height="52" loading="lazy" referrerpolicy="no-referrer">`
+      : `<span class="rv-avatar" aria-hidden="true">${esc(nm.trim().charAt(0).toUpperCase() || "G")}</span>`;
+    const id = `${prefix}-${k}`;
+    return `<figure class="rv-card">
+      <div class="stars" role="img" aria-label="${esc(ui().starsAria(num(rating)))}">${stars}</div>
+      <blockquote class="rv-text" id="${id}">“${esc(r.text)}”</blockquote>
+      <button type="button" class="rv-more" aria-expanded="false" aria-controls="${id}" hidden>${esc(ui().readMore)}</button>
+      <figcaption class="rv-foot">${avatar}<span><strong>${nameHTML}</strong><small>${esc(r.source || "Google")}${r.date ? ` · ${esc(r.date)}` : ""}</small></span></figcaption>
+    </figure>`;
+  }
+  function wireReadMore(root) {
+    $$(".rv-card", root).forEach((card) => {
+      const tx = $(".rv-text", card), btn = $(".rv-more", card);
+      btn.hidden = !(tx.scrollHeight > tx.clientHeight + 4);
+      btn.onclick = () => {
+        const open = card.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? ui().readLess : ui().readMore;
+      };
+    });
+  }
   function renderReviews() {
     const box = $("#testimonials");
     const list = REVIEWS.filter((r) => r && r.name && r.text);
     box.hidden = list.length === 0;
     if (!list.length) return;
-    box.innerHTML = list
-      .map((r) => {
-        const rating = Math.max(1, Math.min(5, Math.round(r.rating || 5)));
-        const stars = Array.from({ length: 5 }, (_, n) => `<svg class="icon star ${n < rating ? "full" : ""}"><use href="#i-star"/></svg>`).join("");
-        return `<figure class="t-card reveal is-visible">
-          <div class="stars" aria-label="${rating}/5">${stars}</div>
-          <blockquote>${esc(t(r.text))}</blockquote>
-          <figcaption><strong>${esc(r.name)}</strong>${r.source ? `<span>${esc(r.source)}</span>` : ""}</figcaption>
-        </figure>`;
-      })
-      .join("");
+    box.innerHTML = list.map((r, k) => rvCardHTML({ ...r, text: t(r.text) }, k, "rv")).join("");
+    requestAnimationFrame(() => wireReadMore(box));
   }
+
 
   // ---------- Google rating insights (breakdown, topics, summary) ----------
   function renderInsights() {
@@ -256,29 +276,14 @@
     const fmt = new Intl.DateTimeFormat(lang === "mr" ? "mr-IN" : "en-IN", { month: "long", year: "numeric" });
     $("#g-grid").innerHTML = gReviews.map((r, k) => {
       const a = r.authorAttribution || {};
-      const nameHTML = a.uri ? `<a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.displayName || "")}</a>` : esc(a.displayName || "");
-      const photo = a.photoURI ? `<img src="${esc(a.photoURI)}" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">` : `<span class="g-initial">${esc((a.displayName || "?").charAt(0))}</span>`;
-      const when = r.publishTime ? fmt.format(new Date(r.publishTime)) : (r.relativePublishTimeDescription || "");
-      const text = r.originalText || r.text || "";
-      const rating = Math.round(r.rating || 0);
-      return `<figure class="g-card reveal is-visible">
-        <figcaption class="g-author">${photo}<span><strong>${nameHTML}</strong><small>${esc(when)}</small></span></figcaption>
-        <div class="stars" role="img" aria-label="${esc(ui().starsAria(num(rating)))}">${starsHTML(rating)}</div>
-        <blockquote class="g-text" id="g-text-${k}">${esc(text)}</blockquote>
-        <button type="button" class="g-more" aria-expanded="false" aria-controls="g-text-${k}" hidden>${esc(ui().readMore)}</button>
-      </figure>`;
+      return rvCardHTML({
+        name: a.displayName, uri: a.uri, photo: a.photoURI, rating: r.rating,
+        text: r.originalText || r.text || "", source: "Google",
+        date: r.publishTime ? fmt.format(new Date(r.publishTime)) : (r.relativePublishTimeDescription || "")
+      }, k, "g");
     }).join("");
     wrap.hidden = false;
-    // show "read more" only where the text is actually clamped
-    $$(".g-card").forEach((card) => {
-      const tx = $(".g-text", card), btn = $(".g-more", card);
-      if (tx.scrollHeight > tx.clientHeight + 4) btn.hidden = false;
-      btn.addEventListener("click", () => {
-        const open = card.classList.toggle("is-open");
-        btn.setAttribute("aria-expanded", String(open));
-        btn.textContent = open ? ui().readLess : ui().readMore;
-      });
-    });
+    requestAnimationFrame(() => wireReadMore(wrap));
     if (g.placeUrl) $$("#g-reviews [data-href='place']").forEach((x) => { x.href = g.placeUrl; });
   }
   function loadMapsApi(key) {
