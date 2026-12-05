@@ -133,17 +133,18 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal" data-i18n="heroEyebrow">अस्सल चवीचा झणझणीत अनुभव!</p>
+          <p class="eyebrow reveal"><span class="eyebrow-gem" aria-hidden="true"></span><span data-i18n="heroEyebrow">अस्सल चवीचा झणझणीत अनुभव!</span><span class="eyebrow-gem" aria-hidden="true"></span></p>
           <h1 class="hero-title reveal" id="hero-title" data-i18n="heroTitle"><span class="hero-title-main">सुरुची</span> स्पेशल मिसळ हाऊस कॅफे</h1>
+          <div class="hero-divider reveal" aria-hidden="true"><span></span></div>
           <p class="hero-tagline reveal" data-i18n="heroTagline">स्वाद रेंगाळणाऱ्या, क्षुधा तृप्त करणारा!</p>
           <p class="hero-lead reveal" data-i18n="heroLead">महाराष्ट्राच्या अस्सल मिसळीची झणझणीत चव, पारंपरिक मसाल्यांचा सुगंध आणि प्रत्येक घासात आनंदाची अनुभूती!</p>
 
           <div class="hero-ctas reveal">
-            <a class="btn btn-gold" href="#menu">
+            <a class="btn btn-gold btn-sheen" href="#menu">
               <span data-i18n="ctaMenu">आमचा मेन्यू पहा</span>
               <svg class="icon"><use href="#i-arrow"/></svg>
             </a>
-            <a class="btn btn-outline-light" href="#contact">
+            <a class="btn btn-glass" href="#contact">
               <svg class="icon"><use href="#i-pin"/></svg>
               <span data-i18n="ctaVisit">आजच भेट द्या</span>
             </a>
@@ -151,23 +152,24 @@
 
           <ul class="hero-facts reveal">
             <li>
-              <svg class="icon"><use href="#i-clock"/></svg>
-              <span data-config="hours">दररोज सकाळी ८:०० ते रात्री ८:४५</span>
+              <span class="fact-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <span class="fact-text"><small data-i18n="factHours">वेळ</small><span data-config="hours">दररोज सकाळी ८:०० ते रात्री ८:४५</span></span>
             </li>
             <li>
-              <svg class="icon"><use href="#i-pin"/></svg>
-              <span data-i18n="heroWhere">दत्त मंदिर रोड, वाकड, पुणे</span>
+              <span class="fact-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+              <span class="fact-text"><small data-i18n="factWhere">पत्ता</small><span data-i18n="heroWhere">दत्त मंदिर रोड, वाकड, पुणे</span></span>
             </li>
             <li>
               <a data-href="whatsapp-order" href="https://wa.me/917066595005" target="_blank" rel="noopener" class="hero-wa">
-                <svg class="icon"><use href="#i-whatsapp"/></svg>
-                <span data-i18n="heroWhatsapp">WhatsApp वर ऑर्डर करा</span>
+                <span class="fact-icon fact-icon-wa"><svg class="icon"><use href="#i-whatsapp"/></svg></span>
+                <span class="fact-text"><small data-i18n="factOrder">ऑर्डर</small><span data-i18n="heroWhatsapp">WhatsApp वर ऑर्डर करा</span></span>
               </a>
             </li>
           </ul>
         </div>
 
         <div class="hero-visual reveal">
+          <div class="hero-glow" aria-hidden="true"></div>
           <div class="hero-frame">
             <img
               src="assets/images/misal-spread-1024.webp"
@@ -177,12 +179,16 @@
               fetchpriority="high"
               alt="सुरुची स्पेशल मिसळ — झणझणीत तर्री, फरसाण, कांदा-लिंबू आणि ताजे पाव"
               data-i18n-alt="heroImgAlt">
+            <svg class="steam" viewBox="0 0 120 160" aria-hidden="true">
+              <path d="M30 150c-14-22 14-34 0-58s14-36 2-60"/>
+              <path d="M60 150c-14-22 14-34 0-58s14-36 2-60"/>
+              <path d="M90 150c-14-22 14-34 0-58s14-36 2-60"/>
+            </svg>
           </div>
           <img class="hero-badge" src="assets/images/logo-160.webp" srcset="assets/images/logo-160.webp 1x, assets/images/logo-320.webp 2x" width="132" height="132" alt="" aria-hidden="true">
           <div class="chip chip-rating">
-            <svg class="icon"><use href="#i-star"/></svg>
-            <strong data-config="rating">4.6</strong>
-            <span data-config="ratingLabel">Google वर ५८०+ अभिप्राय</span>
+            <span class="chip-stars" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+            <span class="chip-rating-text"><strong data-config="rating">4.6</strong> <span data-config="ratingLabel">Google वर ५८०+ अभिप्राय</span></span>
           </div>
           <div class="chip chip-price">
             <span data-i18n="chipPriceLabel">मिसळ पाव</span>
@@ -190,6 +196,7 @@
           </div>
         </div>
       </div>
+      <a class="scroll-cue" href="#about" aria-label="खाली स्क्रोल करा" data-i18n-aria="scrollCue"><span></span></a>
     </section>
 
     <!-- ============ ABOUT ============ -->

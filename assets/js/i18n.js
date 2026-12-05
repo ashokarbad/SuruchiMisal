@@ -23,6 +23,10 @@ window.SURUCHI_I18N = {
     ctaVisit: "Visit us today",
     heroWhere: "Datta Mandir Road, Wakad, Pune",
     heroWhatsapp: "Order on WhatsApp",
+    factHours: "Hours",
+    factWhere: "Location",
+    factOrder: "Order",
+    scrollCue: "Scroll down",
     heroImgAlt: "Suruchi Special Misal — spicy tarri, farsan, onion, lemon and fresh pav",
     chipPriceLabel: "Misal Pav",
 
