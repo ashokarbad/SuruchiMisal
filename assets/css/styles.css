@@ -742,6 +742,10 @@ strong { font-weight: 600; }
 .btn-app { background: var(--cream-50); color: var(--maroon-800); border-color: var(--cream-50); }
 .btn-app:hover { background: var(--gold-300); border-color: var(--gold-300); }
 .btn-app[hidden] { display: none; }
+.btn-swiggy { background: #fc8019; border-color: #fc8019; color: #fff; }
+.btn-swiggy:hover { background: #e46f0c; border-color: #e46f0c; color: #fff; }
+.btn-zomato { background: #e23744; border-color: #e23744; color: #fff; }
+.btn-zomato:hover { background: #c92a36; border-color: #c92a36; color: #fff; }
 @media (min-width: 900px) {
   .order-inner { grid-template-columns: 1.2fr auto; gap: 40px; }
   .order-actions { justify-content: flex-end; }
