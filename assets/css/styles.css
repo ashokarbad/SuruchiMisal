@@ -352,7 +352,7 @@ strong { font-weight: 600; }
 }
 .sub-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--cream-300), transparent); }
 
-.featured-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.featured-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .f-card {
   display: flex; flex-direction: column; background: #fff; border-radius: var(--radius-lg); overflow: hidden;
   border: 1px solid rgba(118, 10, 10, .08); box-shadow: var(--shadow-sm);

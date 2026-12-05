@@ -56,9 +56,12 @@ window.SURUCHI_MENU = {
           id: "batata-bhaji",
           mr: "बटाटा भजी",
           en: "Batata Bhaji",
-          descMr: "बेसनात घोळवलेली कुरकुरीत बटाटा भजी.",
-          descEn: "Crispy potato fritters in gram-flour batter.",
-          price: 45
+          descMr: "बेसनात घोळवलेली कुरकुरीत बटाटा भजी, तळलेली मिरची आणि चटणीसोबत.",
+          descEn: "Crispy potato fritters in gram-flour batter, with fried chilli and chutney.",
+          price: 45,
+          featured: true,
+          image: "batata-bhaji",
+          imageWidths: [400, 800]
         },
         {
           id: "vada-pav",
