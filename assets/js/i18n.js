@@ -25,6 +25,7 @@ window.SURUCHI_I18N = {
     heroWhatsapp: "Order on WhatsApp",
     factHours: "Hours",
     factWhere: "Location",
+    factMap: "Open in Maps",
     factOrder: "Order",
     scrollCue: "Scroll down",
     heroImgAlt: "Suruchi Special Misal — spicy tarri, farsan, onion, lemon and fresh pav",

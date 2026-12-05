@@ -291,9 +291,13 @@ strong { font-weight: 600; }
 }
 .hero-facts li > span, .hero-facts li > a { display: flex; }
 .hero-facts li { display: flex; }
-.hero-facts li, .hero-wa { align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; }
-.hero-wa { display: flex; flex: 1; margin: -10px -12px; text-decoration: none; color: inherit; transition: background-color .2s; }
+.hero-facts li, .hero-fact-link { align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; }
+.hero-fact-link { display: flex; flex: 1; margin: -10px -12px; text-decoration: none; color: inherit; transition: background-color .2s; }
 .hero-wa:hover { background: rgba(37, 211, 102, .1); }
+.hero-map:hover { background: rgba(248, 216, 0, .08); }
+.hero-map:hover .fact-icon { background: var(--gold-400); color: var(--maroon-900); }
+.fact-icon { transition: background-color .2s, color .2s; }
+.fact-cta { font-style: normal; font-size: .8rem; font-weight: 600; color: var(--gold-300); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(248, 216, 0, .5); }
 .fact-icon { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid !important; place-items: center; background: rgba(248, 216, 0, .12); color: var(--gold-400); border: 1px solid rgba(248, 216, 0, .25); }
 .fact-icon .icon { width: 18px; height: 18px; }
 .fact-icon-wa { background: rgba(37, 211, 102, .14); color: #5fe08f; border-color: rgba(37, 211, 102, .35); }
