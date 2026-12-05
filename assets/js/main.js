@@ -235,22 +235,9 @@
   function renderInsights() {
     const g = CFG.google || {};
     const box = $("#g-insights");
-    const bd = g.breakdown || {};
-    const total = [5, 4, 3, 2, 1].reduce((a, k) => a + (bd[k] || 0), 0);
-    const hasTopics = (g.topics || []).length, hasHl = (g.highlights || []).length;
-    box.hidden = !total && !hasTopics && !hasHl;
+    box.hidden = !(g.highlights || []).length;
     if (box.hidden) return;
-    $("#gi-bars").innerHTML = [5, 4, 3, 2, 1].map((k) => {
-      const n = bd[k] || 0, pct = total ? (n / total) * 100 : 0;
-      return `<li aria-label="${esc(ui().starsCount(num(k), num(n)))}">
-        <span class="gi-k" aria-hidden="true">${num(k)}<svg class="icon"><use href="#i-star"/></svg></span>
-        <span class="gi-track" aria-hidden="true"><span class="gi-fill" style="width:${pct.toFixed(1)}%"></span></span>
-        <span class="gi-n" aria-hidden="true">${num(n)}</span>
-      </li>`;
-    }).join("");
-    $("#gi-topics").innerHTML = (g.topics || []).map((tp) =>
-      `<li><span>${esc(t(tp))}</span><small aria-label="${esc(ui().mentions(num(tp.count)))}">${num(tp.count)}</small></li>`).join("");
-    $("#gi-highlights").innerHTML = (g.highlights || []).map((h) => {
+    $("#gi-highlights").innerHTML = g.highlights.map((h) => {
       const c = h[lang] || h.mr;
       return `<li><span class="gi-ic"><svg class="icon"><use href="#i-${esc(h.icon)}"/></svg></span><div><strong>${esc(c.t)}</strong><p>${esc(c.d)}</p></div></li>`;
     }).join("");

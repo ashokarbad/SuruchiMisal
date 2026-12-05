@@ -65,18 +65,6 @@ window.SURUCHI_CONFIG = {
     rating: 4.6,
     reviewCount: 580,
 
-    // Star breakdown and most-mentioned topics, as shown on the Google listing
-    // (checked 5 Dec 2026). Update occasionally; leave empty to hide.
-    breakdown: { 5: 466, 4: 62, 3: 16, 2: 8, 1: 28 },
-    topics: [
-      { mr: "मिसळ", en: "Misal", count: 137 },
-      { mr: "वडापाव", en: "Vada pav", count: 24 },
-      { mr: "बटाटा भजी", en: "Batata bhaji", count: 15 },
-      { mr: "सोलकढी", en: "Solkadhi", count: 7 },
-      { mr: "वडा सॅम्पल", en: "Vada sample", count: 4 },
-      { mr: "मँगो लस्सी", en: "Mango lassi", count: 4 },
-      { mr: "बन मस्का", en: "Bun maska", count: 3 }
-    ],
     // What reviewers praise most, summarised in our own words (not quotes).
     highlights: [
       { icon: "flame", mr: { t: "झणझणीत, पण संतुलित मिसळ", d: "अनेक ग्राहक मिसळीतील तिखटपणा आणि चवीच्या परफेक्ट समतोलाचं कौतुक करतात." },
