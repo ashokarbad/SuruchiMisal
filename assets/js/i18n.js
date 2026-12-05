@@ -44,7 +44,6 @@ window.SURUCHI_I18N = {
     menuWa: "Order on WhatsApp",
     menuCall: "Call us",
     featuredTitle: "Our signature picks",
-    menuNote: "* Prices as per our menu board and subject to change. Please confirm at the counter.",
 
     whyKicker: "What makes us different",
     whyTitle: "Why choose us?",
@@ -99,6 +98,8 @@ window.SURUCHI_I18N = {
   ui: {
     mr: {
       ask: "विचारा",
+      parcel: "पार्सल सुविधा उपलब्ध",
+      priceNote: "दर मेन्यू बोर्डनुसार; बदलू शकतात. अचूक दरासाठी काउंटरवर विचारा.",
       all: "सर्व",
       signature: "खास",
       spicy: "झणझणीत",
@@ -115,6 +116,8 @@ window.SURUCHI_I18N = {
     },
     en: {
       ask: "Ask",
+      parcel: "Parcel facility available",
+      priceNote: "Prices as per our menu board and subject to change. Please confirm at the counter.",
       all: "All",
       signature: "Signature",
       spicy: "Spicy",

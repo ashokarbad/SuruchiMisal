@@ -173,32 +173,40 @@
       .map((tb) => `<button type="button" role="tab" id="tab-${tb.id}" aria-controls="menu-list" aria-selected="${tb.id === activeTab}" data-tab="${tb.id}">${esc(tb.label)}</button>`)
       .join("");
 
-    // List
+    // List — one framed "menu book"; each category is a full-width section
     const cats = MENU.categories.filter((c) => activeTab === "all" || c.id === activeTab);
-    $("#menu-list").setAttribute("aria-labelledby", `tab-${activeTab}`);
-    $("#menu-list").innerHTML = cats
+    const list = $("#menu-list");
+    list.setAttribute("aria-labelledby", `tab-${activeTab}`);
+    const sections = cats
       .map((c) => {
         const items = c.items.filter((i) => i.available !== false);
         if (!items.length) return "";
-        return `<div class="m-group">
-          <h3 class="m-group-title">${esc(t(c))}</h3>
-          <ul>${items
+        return `<section class="m-group" aria-label="${esc(t(c))}">
+          <header class="m-group-head"><h3>${esc(t(c))}</h3></header>
+          <ul class="m-items">${items
             .map(
-              (i) => `<li class="m-item">
-              <div class="m-info">
+              (i) => `<li class="m-item${i.signature ? " is-signature" : ""}">
                 <div class="m-line">
-                  <span class="m-name">${esc(name(i))}${i.spicy ? ` <svg class="icon m-hot" aria-label="${esc(ui().spicy)}"><use href="#i-flame"/></svg>` : ""}</span>
+                  <span class="m-name">${esc(name(i))}${i.spicy ? `<svg class="icon m-hot" role="img" aria-label="${esc(ui().spicy)}"><use href="#i-flame"/></svg>` : ""}${i.signature ? `<span class="m-sig">${esc(ui().signature)}</span>` : ""}</span>
                   <span class="m-dots" aria-hidden="true"></span>
                   <span class="m-price">${money(i.price)}</span>
                 </div>
                 <p class="m-desc">${esc(desc(i))}</p>
-              </div>
-            </li>`
+              </li>`
             )
             .join("")}</ul>
-        </div>`;
+        </section>`;
       })
       .join("");
+    list.innerHTML = `<div class="menu-book">
+        <span class="mb-gem mb-gem-top" aria-hidden="true"></span>
+        ${sections}
+        <footer class="mb-foot">
+          <p class="mb-parcel"><svg class="icon"><use href="#i-parcel"/></svg>${esc(ui().parcel)}</p>
+          <p class="mb-note">${esc(ui().priceNote)}</p>
+        </footer>
+        <span class="mb-gem mb-gem-bottom" aria-hidden="true"></span>
+      </div>`;
   }
 
   // ---------- reviews ----------
