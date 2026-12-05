@@ -6,7 +6,7 @@
   "background_color": "#fbf4e6",
   "theme_color": "#5a0606",
   "icons": [
-    { "src": "assets/images/logo-256.png", "sizes": "256x256", "type": "image/png" },
-    { "src": "assets/images/logo-512.webp", "sizes": "512x512", "type": "image/webp" }
+    { "src": "assets/img/logo-256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "assets/img/logo-512.webp", "sizes": "512x512", "type": "image/webp" }
   ]
 }

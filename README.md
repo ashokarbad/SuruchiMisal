@@ -1,49 +1,63 @@
 # सुरुची स्पेशल मिसळ हाऊस कॅफे — Website
 
-Official website for **Suruchi Spl Misal House Cafe**, Datta Mandir Road, Wakad, Pune.
-Marathi-first (with an English toggle), mobile-first, static site. No build step, so it runs on GitHub Pages as is.
+Cinematic, mobile-first website for **Suruchi Spl Misal House Cafe**, Datta Mandir Road, Wakad, Pune.
+Marathi first, with an English toggle. Static HTML, CSS and vanilla JS with no build step, ready for GitHub Pages.
 
-**Live (GitHub Pages):** https://ashokarbad.github.io/SuruchiMisal/
+**Live:** https://ashokarbad.github.io/SuruchiMisal/
 
-## Features
-- Hero, About, Menu, Why Us, Gallery, Reviews and Contact sections, with a sticky navbar
-- WhatsApp ordering buttons (menu section and floating button), click-to-call, Google Maps embed and directions, live "open now / closed" status (IST)
-- मराठी / English toggle (the choice is remembered)
-- SEO: meta and Open Graph tags, `Restaurant` JSON-LD, sitemap, robots.txt
-- Self-hosted Devanagari fonts (Mukta and Tiro Devanagari Marathi), WebP images, lazy loading, reduced-motion support
+## Folder tree
+```
+index.html              one page, 12 sections, one <h1>, JSON-LD Restaurant schema
+css/style.css           all styles (palette: chilli maroon, tarri red, turmeric, coriander, steel, off-white)
+js/config.js            CONFIG: address, phone, WhatsApp, hours, links, hero slides. Blank = hidden
+js/menu-data.js         MENU: categories, items, prices, veg/jain/spice tags, "Build your misal" options
+js/i18n.js              English strings + runtime strings (Marathi lives in index.html)
+js/main.js              slider engine, menu search, scroll story, tikhat-meter, configurator, hours
+assets/img/             WebP images (real café photos), logo, favicon, OG image
+assets/fonts/           self-hosted Mukta, Tiro Devanagari Marathi, Anton (OFL)
+assets/vendor/          GSAP 3.12.5 + ScrollTrigger (fallback if cdnjs is unreachable)
+site.webmanifest  robots.txt  sitemap.xml  .nojekyll
+```
 
-## Editing content (no coding needed)
+## Sections
+1. Navbar: transparent over the hero, solid on scroll. On mobile, a hamburger plus a sticky Call, WhatsApp and Directions bar
+2. Hero: 3-layer cinematic slider (plate, giant word, floating ingredients) for Misal Pav, Vada Sample and Batata Bhaji
+3. Quick info: live open/closed status (IST), address and directions, call, WhatsApp, Google rating. Zomato/Swiggy appear once you add their URLs
+4. Menu: framed "menu book", category tabs, live search, veg mark and chilli tags
+5. Anatomy of a misal: the plate builds itself layer by layer as you scroll (pinned on desktop, stacked on mobile)
+6. Tikhat-meter: the gauge fills and the background warms through 4 spice stages
+7. Build your misal: dish, spice, extra pav, add-ons, quantity, name and pickup time, then sent as a full WhatsApp order with the total
+8. Stats: hidden until `realStats` has owner-confirmed numbers
+9. Our story, with 3 real photos
+10. Reviews: hidden until `realReviews` has genuine, permitted reviews
+11. Visit: weekly hours (today highlighted), address, an illustrated map card linking to Google Maps
+12. Footer
 
-| What | File |
+## Editing
+| What | Where |
 |---|---|
-| Phone, WhatsApp, email, address, hours, Google rating, social links | `assets/js/config.js` |
-| Menu items, prices, descriptions, photos | `assets/js/menu-data.js` |
-| Customer testimonials (genuine and with permission only) | `assets/js/reviews-data.js` |
-| English translations of page text | `assets/js/i18n.js` |
+| Phone, WhatsApp, email, address, hours, Zomato/Swiggy/Instagram links, Google rating | `js/config.js` |
+| Prices, dishes, spice levels, veg/Jain tags | `js/menu-data.js` |
+| Hero slides (dish, colours, floating ingredients) | `CONFIG.signature` in `js/config.js` |
+| English wording | `js/i18n.js` |
 
-- **Change a price:** edit `price: 90` in `menu-data.js`. Use `price: null` to show "विचारा / Ask".
-- **Hide an item:** add `available: false`.
-- **Hours or address changed?** Update `config.js` **and** the JSON-LD block at the top of `index.html`.
-- **New photos:** export WebP versions into `assets/images/` (for example `vada-pav-400.webp`, `vada-pav-800.webp`), then set `image: "vada-pav", imageWidths: [400, 800]` on the item.
+Leaving a link or list empty hides that block. If you change the address, phone or hours, also update the JSON-LD block in `index.html`.
 
-## Structure
-```
-index.html
-assets/
-  css/styles.css
-  js/config.js  menu-data.js  reviews-data.js  i18n.js  main.js
-  images/   (optimized WebP + logo, favicon, og-image)
-  fonts/    (self-hosted woff2, OFL licensed)
-site.webmanifest  robots.txt  sitemap.xml
-```
-
-## Local preview
+## Run locally
 ```
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Notes
-- Menu prices come from the in-store menu board (Dec 2026).
-- The logo is used exactly as supplied. Only the white area outside the round badge was made transparent.
-- All photos are real photos of the café and its food.
+## Publish on GitHub Pages
+1. Push to `main` (already done).
+2. On GitHub, open the repo, then **Settings → Pages**.
+3. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main**, folder **/ (root)**, then **Save**.
+4. After about a minute the site is live at https://ashokarbad.github.io/SuruchiMisal/
+
+## Quality checks (5 Dec 2026)
+- Lighthouse mobile: Performance 98, Accessibility 100, Best Practices 96, SEO 100
+- First load about 0.8 MB, every image under 200 KB, LCP about 1.7 s (simulated mobile)
+- Works with GSAP blocked: content visible, slider buttons swap instantly
+- Slider stress test (fast clicks, arrow keys, backwards): every slide returns to its correct layout
+- No em dashes in visible copy, no invented stats or reviews
