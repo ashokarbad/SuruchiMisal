@@ -65,6 +65,18 @@
     "sameAs": ["https://www.instagram.com/suruchi_misal.house_cafe/"]
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "सुरुची कधी सुरू असते?", "acceptedAnswer": { "@type": "Answer", "text": "दररोज सकाळी ८:०० ते रात्री ८:४५." } },
+      { "@type": "Question", "name": "सुरुची नक्की कुठे आहे?", "acceptedAnswer": { "@type": "Answer", "text": "दुकान क्र. ७, ओरियाना क्रेस्ट, दत्त मंदिर रोड, वाकड, पुणे ४११०५७, ड्राय फ्रूट हाऊसच्या शेजारी." } },
+      { "@type": "Question", "name": "पार्सल मिळते का?", "acceptedAnswer": { "@type": "Answer", "text": "हो, पार्सल सुविधा उपलब्ध आहे. WhatsApp वर ऑर्डर पाठवा किंवा +91 70665 95005 वर कॉल करा." } },
+      { "@type": "Question", "name": "मिसळ पावची किंमत किती?", "acceptedAnswer": { "@type": "Answer", "text": "सुरुची स्पेशल मिसळ पाव ₹९०; जादा पावजोडी ₹१२." } }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Icon sprite -->
@@ -121,6 +133,7 @@
           <li><a href="#menu" data-i18n="navMenu">मेन्यू</a></li>
           <li><a href="#gallery" data-i18n="navGallery">खासियत</a></li>
           <li><a href="#reviews" data-i18n="navReviews">अभिप्राय</a></li>
+          <li><a href="#faq" data-i18n="navFaq">प्रश्नोत्तरे</a></li>
           <li><a href="#contact" data-i18n="navContact">संपर्क</a></li>
         </ul>
       </nav>
@@ -352,6 +365,23 @@
       </div>
     </section>
 
+    <!-- ============ ORDER STRIP ============ -->
+    <section class="order-strip" id="order" aria-labelledby="order-title">
+      <div class="container order-inner">
+        <div class="order-copy reveal">
+          <p class="order-kicker"><svg class="icon"><use href="#i-parcel"/></svg><span data-i18n="orderKicker">पार्सल सुविधा उपलब्ध</span></p>
+          <h2 class="order-title" id="order-title" data-i18n="orderTitle">झणझणीत मिसळ, आता घरी किंवा ऑफिसात!</h2>
+          <p class="order-lead" data-i18n="orderLead">WhatsApp वर ऑर्डर पाठवा किंवा कॉल करा, आणि गरमागरम पार्सल घेऊन जा.</p>
+        </div>
+        <div class="order-actions reveal">
+          <a class="btn btn-wa-solid" data-href="whatsapp-order" href="https://wa.me/917066595005" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><span data-i18n="orderWa">WhatsApp वर ऑर्डर करा</span></a>
+          <a class="btn btn-glass" data-href="tel" href="tel:+917066595005"><svg class="icon"><use href="#i-phone"/></svg><span data-i18n="orderCall">कॉल करा</span></a>
+          <a class="btn btn-app" data-href="swiggy" href="#" target="_blank" rel="noopener" hidden>Swiggy</a>
+          <a class="btn btn-app" data-href="zomato" href="#" target="_blank" rel="noopener" hidden>Zomato</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ REVIEWS ============ -->
     <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
@@ -408,6 +438,44 @@
           <p class="g-attrib">Google Maps</p>
         </div>
 
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-inner">
+        <header class="section-head">
+          <p class="section-kicker reveal" data-i18n="faqKicker">प्रश्नोत्तरे</p>
+          <h2 class="section-title reveal" id="faq-title" data-i18n="faqTitle">नेहमी विचारले जाणारे प्रश्न</h2>
+          <div class="ornament reveal" aria-hidden="true"><span></span></div>
+        </header>
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary data-i18n="fq1">सुरुची कधी सुरू असते?</summary>
+            <p><span data-i18n="fa1a">आम्ही</span> <strong data-config="hours">दररोज सकाळी ८:०० ते रात्री ८:४५</strong> <span data-i18n="fa1b">सुरू असतो. सकाळच्या नाश्त्यापासून संध्याकाळपर्यंत गरमागरम मिसळ मिळते.</span></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="fq2">सुरुची नक्की कुठे आहे?</summary>
+            <p><span data-config="address">दुकान क्र. ७, ओरियाना क्रेस्ट, दत्त मंदिर रोड, वाकड, पुणे – ४११०५७</span>, <span data-config="landmark">ड्राय फ्रूट हाऊसच्या शेजारी</span>. <a data-href="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Suruchi+Spl+Misal+House+Cafe,+Datta+Mandir+Road,+Wakad,+Pune" target="_blank" rel="noopener" data-i18n="faDir">Google Maps वर दिशा पाहा</a></p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="fq3">पार्सल मिळते का? ऑर्डर कशी द्यायची?</summary>
+            <p data-i18n="fa3">हो, पार्सल सुविधा उपलब्ध आहे. WhatsApp वर ऑर्डर पाठवा किंवा +91 70665 95005 वर कॉल करा, आणि येऊन पार्सल घेऊन जा.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="fq4">मिसळ खूप तिखट असते का?</summary>
+            <p data-i18n="fa4">मिसळ झणझणीत असते, पण तर्री वेगळी दिली जाते, त्यामुळे किती तिखट घ्यायचं ते तुमच्या हातात. सोबत थंड दही वाटीही (₹१०) मागवू शकता.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="fq5">मिसळ पावची किंमत किती? जादा पाव मिळतो का?</summary>
+            <p><span data-i18n="fa5a">सुरुची स्पेशल मिसळ पाव</span> <strong data-price-of="misal-pav">₹९०</strong>. <span data-i18n="fa5b">जादा पावजोडी ₹१२ ला मिळते. संपूर्ण दर</span> <a href="#menu" data-i18n="fa5c">मेन्यूमध्ये पाहा</a>.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary data-i18n="fq6">मेन्यूमध्ये शाकाहारी पदार्थ आहेत का?</summary>
+            <p data-i18n="fa6">आमच्या मेन्यूमधील सर्व पदार्थ शाकाहारी आहेत: मिसळ, वडा सॅम्पल, बटाटा भजी, वडापाव, बन मस्का, फ्राईज आणि चहा, कॉफी, सोलकढी, ताक, लस्सी.</p>
+          </details>
+        </div>
+        <p class="faq-more reveal"><span data-i18n="faqMore">आणखी काही प्रश्न?</span> <a data-href="whatsapp-order" href="https://wa.me/917066595005" target="_blank" rel="noopener" data-i18n="faqAsk">WhatsApp वर विचारा</a></p>
       </div>
     </section>
 

@@ -66,8 +66,12 @@
       mail: `mailto:${CFG.email}`,
       place: CFG.map.placeUrl,
       directions: CFG.map.directionsUrl,
-      "whatsapp-order": waLink(ui().waGeneric)
+      "whatsapp-order": waLink(ui().waGeneric),
+      swiggy: (CFG.delivery || {}).swiggy,
+      zomato: (CFG.delivery || {}).zomato
     };
+    // delivery-app buttons only when a real link is configured
+    $$("[data-href='swiggy'], [data-href='zomato']").forEach((el) => { el.hidden = !hrefs[el.dataset.href]; });
     $$("[data-href]").forEach((el) => {
       const v = hrefs[el.dataset.href];
       if (v) el.href = v;

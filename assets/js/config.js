@@ -93,6 +93,13 @@ window.SURUCHI_CONFIG = {
   },
 
   // Leave a link empty ("") to hide that icon.
+  // Delivery apps: paste the exact listing link to show the button. Blank = hidden.
+  // (Note: "Suruchi Misal House" on Swiggy/Zomato in Thane is a different restaurant.)
+  delivery: {
+    swiggy: "",
+    zomato: ""
+  },
+
   social: {
     instagram: "https://www.instagram.com/suruchi_misal.house_cafe/",
     facebook: ""
