@@ -7,8 +7,7 @@ Marathi-first (with an English toggle), mobile-first, static site. No build step
 
 ## Features
 - Hero, About, Menu, Why Us, Gallery, Reviews and Contact sections, with a sticky navbar
-- **WhatsApp ordering:** customers add dishes with `+`, then send a pre-filled order (items, quantities, total, parcel/dine-in, note) on WhatsApp
-- Floating WhatsApp button, click-to-call, Google Maps embed and directions, live "open now / closed" status (IST)
+- WhatsApp ordering buttons (menu section and floating button), click-to-call, Google Maps embed and directions, live "open now / closed" status (IST)
 - मराठी / English toggle (the choice is remembered)
 - SEO: meta and Open Graph tags, `Restaurant` JSON-LD, sitemap, robots.txt
 - Self-hosted Devanagari fonts (Mukta and Tiro Devanagari Marathi), WebP images, lazy loading, reduced-motion support
@@ -22,7 +21,7 @@ Marathi-first (with an English toggle), mobile-first, static site. No build step
 | Customer testimonials (genuine and with permission only) | `assets/js/reviews-data.js` |
 | English translations of page text | `assets/js/i18n.js` |
 
-- **Change a price:** edit `price: 90` in `menu-data.js`. Use `price: null` for "ask at counter".
+- **Change a price:** edit `price: 90` in `menu-data.js`. Use `price: null` to show "विचारा / Ask".
 - **Hide an item:** add `available: false`.
 - **Hours or address changed?** Update `config.js` **and** the JSON-LD block at the top of `index.html`.
 - **New photos:** export WebP versions into `assets/images/` (for example `vada-pav-400.webp`, `vada-pav-800.webp`), then set `image: "vada-pav", imageWidths: [400, 800]` on the item.

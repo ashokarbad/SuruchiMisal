@@ -21,7 +21,6 @@
   };
 
   let lang = store.get("suruchi-lang") === "en" ? "en" : "mr";
-  const basket = new Map(); // id -> qty
   let activeTab = "all";
 
   // ---------- helpers ----------
@@ -136,24 +135,10 @@
     applyConfig();
     renderMenu();
     renderReviews();
-    renderBasket();
     updateOpenStatus();
   }
 
   // ---------- menu ----------
-  function ctlHTML(id) {
-    const q = basket.get(id) || 0;
-    if (!q) {
-      return `<button type="button" class="add-btn" data-add="${id}" aria-label="${esc(ui().addAria)}: ${esc(name(itemById(id)))}">
-        <svg class="icon"><use href="#i-plus"/></svg><span>${esc(ui().add)}</span></button>`;
-    }
-    return `<div class="stepper" role="group" aria-label="${esc(name(itemById(id)))}">
-      <button type="button" data-remove="${id}" aria-label="${esc(ui().removeAria)}"><svg class="icon"><use href="#i-minus"/></svg></button>
-      <span aria-live="polite">${num(q)}</span>
-      <button type="button" data-add="${id}" aria-label="${esc(ui().addAria)}"><svg class="icon"><use href="#i-plus"/></svg></button>
-    </div>`;
-  }
-
   function tagsHTML(i) {
     let h = "";
     if (i.signature) h += `<span class="tag tag-sig">${esc(ui().signature)}</span>`;
@@ -177,7 +162,6 @@
           <div class="f-body">
             <div class="f-top"><h4>${esc(name(i))}</h4><span class="price">${money(i.price)}</span></div>
             <p>${esc(desc(i))}</p>
-            <div class="ctl" data-ctl="${i.id}">${ctlHTML(i.id)}</div>
           </div>
         </article>`;
       })
@@ -209,76 +193,12 @@
                 </div>
                 <p class="m-desc">${esc(desc(i))}</p>
               </div>
-              <div class="ctl" data-ctl="${i.id}">${ctlHTML(i.id)}</div>
             </li>`
             )
             .join("")}</ul>
         </div>`;
       })
       .join("");
-  }
-
-  function refreshControls() {
-    $$("[data-ctl]").forEach((el) => { el.innerHTML = ctlHTML(el.dataset.ctl); });
-  }
-
-  // ---------- basket ----------
-  function basketTotals() {
-    let count = 0, total = 0, unpriced = false;
-    basket.forEach((q, id) => {
-      const i = itemById(id);
-      count += q;
-      if (i.price == null) unpriced = true; else total += i.price * q;
-    });
-    return { count, total, unpriced };
-  }
-
-  function buildMessage() {
-    const u = ui();
-    const lines = [u.waHello, ""];
-    basket.forEach((q, id) => {
-      const i = itemById(id);
-      const p = i.price == null ? u.waAskPrice : MENU.currency + num(i.price * q);
-      lines.push(`• ${name(i)} × ${num(q)} — ${p}`);
-    });
-    const { total, unpriced } = basketTotals();
-    lines.push("", `${u.waTotal}: ${MENU.currency}${num(total)}${unpriced ? " + " + u.waAskPrice : ""}`);
-    const type = ($('input[name="otype"]:checked') || {}).value;
-    lines.push(`${u.waType}: ${type === "dinein" ? u.waDine : u.waParcel}`);
-    const note = $("#basket-note").value.trim();
-    if (note) lines.push(`${u.waNote}: ${note}`);
-    return lines.join("\n");
-  }
-
-  function renderBasket() {
-    const { count, total, unpriced } = basketTotals();
-    const bar = $("#basket-bar");
-    bar.hidden = count === 0;
-    document.body.classList.toggle("has-basket", count > 0);
-    $("#basket-count").textContent = ui().items(num(count));
-    const totalTxt = MENU.currency + num(total) + (unpriced ? "+" : "");
-    $("#basket-total").textContent = totalTxt;
-    $("#basket-sum").textContent = totalTxt;
-
-    $("#basket-items").innerHTML = Array.from(basket.entries())
-      .map(([id, q]) => {
-        const i = itemById(id);
-        return `<li><div><strong>${esc(name(i))}</strong><span>${i.price == null ? ui().ask : MENU.currency + num(i.price) + " × " + num(q)}</span></div>
-          <div class="ctl" data-ctl="${id}">${ctlHTML(id)}</div></li>`;
-      })
-      .join("");
-    $("#basket-send").href = waLink(buildMessage());
-
-    const drawer = $("#basket-drawer");
-    if (count === 0 && drawer.open) drawer.close();
-  }
-
-  function changeQty(id, delta) {
-    if (!itemById(id)) return;
-    const q = Math.max(0, (basket.get(id) || 0) + delta);
-    if (q) basket.set(id, q); else basket.delete(id);
-    refreshControls();
-    renderBasket();
   }
 
   // ---------- reviews ----------
@@ -403,12 +323,8 @@
   // ---------- events ----------
   function initEvents() {
     document.addEventListener("click", (e) => {
-      const add = e.target.closest("[data-add]");
-      const rem = e.target.closest("[data-remove]");
       const tab = e.target.closest("[data-tab]");
-      if (add) changeQty(add.dataset.add, 1);
-      else if (rem) changeQty(rem.dataset.remove, -1);
-      else if (tab) {
+      if (tab) {
         activeTab = tab.dataset.tab;
         renderMenu();
         const sel = $(`[data-tab="${activeTab}"]`);
@@ -430,20 +346,6 @@
       store.set("suruchi-lang", lang);
       applyLang();
     });
-
-    const drawer = $("#basket-drawer");
-    $("#basket-open").addEventListener("click", () => {
-      if (typeof drawer.showModal === "function") drawer.showModal();
-    });
-    $("#basket-close").addEventListener("click", () => drawer.close());
-    drawer.addEventListener("click", (e) => { if (e.target === drawer) drawer.close(); });
-    $("#basket-clear").addEventListener("click", () => {
-      basket.clear();
-      refreshControls();
-      renderBasket();
-    });
-    $("#basket-note").addEventListener("input", () => { $("#basket-send").href = waLink(buildMessage()); });
-    $$('input[name="otype"]').forEach((r) => r.addEventListener("change", () => { $("#basket-send").href = waLink(buildMessage()); }));
   }
 
   // ---------- boot ----------
