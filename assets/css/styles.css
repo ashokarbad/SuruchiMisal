@@ -256,7 +256,9 @@ strong { font-weight: 600; }
 .eyebrow-gem { width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold-400); box-shadow: 0 0 10px rgba(248, 216, 0, .7); flex: none; }
 .hero-title { font-family: var(--font-display); font-size: clamp(1.7rem, 4.2vw, 2.9rem); color: var(--cream-50); line-height: 1.22; letter-spacing: .005em; }
 .hero-title-main {
-  display: block; font-size: clamp(3.8rem, 11vw, 7.2rem); line-height: 1.12; padding-bottom: .04em;
+  display: block; width: fit-content; font-size: clamp(3.8rem, 11vw, 7.2rem); line-height: 1.12;
+  /* room for tall Devanagari strokes so background-clip:text doesn't cut them */
+  padding: .22em .08em .26em; margin: -.2em -.08em -.22em;
   background: linear-gradient(180deg, #fff6b8 0%, #ffe35a 28%, #f8d800 55%, #d8a900 82%, #f6d23a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .45));
