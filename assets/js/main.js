@@ -1,5 +1,6 @@
 /* Suruchi Spl Misal House Cafe — site behaviour
  * Reads: SURUCHI_CONFIG, SURUCHI_MENU, SURUCHI_REVIEWS, SURUCHI_I18N
+ * Optional: live Google reviews via the Maps JavaScript API (Places), when CONFIG.google.apiKey is set
  */
 (function () {
   "use strict";
@@ -90,17 +91,17 @@
       if (i) el.textContent = money(i.price);
     });
 
-    // stars
-    const stars = $("#rating-stars");
-    if (stars) {
-      const full = Math.round(g.rating * 2) / 2;
-      stars.innerHTML = [1, 2, 3, 4, 5]
-        .map((n) => {
-          const cls = full >= n ? "full" : full >= n - 0.5 ? "half" : "";
-          return `<svg class="icon star ${cls}"><use href="#i-star"/></svg>`;
-        })
-        .join("");
-    }
+    // stars (reviews card + top bar)
+    const full = Math.round(g.rating * 2) / 2;
+    const starRow = [1, 2, 3, 4, 5]
+      .map((n) => {
+        const cls = full >= n ? "full" : full >= n - 0.5 ? "half" : "";
+        return `<svg class="icon star ${cls}"><use href="#i-star"/></svg>`;
+      })
+      .join("");
+    $$("#rating-stars, #tb-stars").forEach((el) => { el.innerHTML = starRow; });
+    const tb = $(".topbar");
+    if (tb) tb.setAttribute("aria-label", ui().topbarAria(num(g.rating.toFixed(1)), num(g.reviewCount)));
   }
 
   // ---------- language ----------
@@ -135,6 +136,7 @@
     applyConfig();
     renderMenu();
     renderReviews();
+    renderGoogleReviews();
     updateOpenStatus();
   }
 
@@ -226,6 +228,89 @@
         </figure>`;
       })
       .join("");
+  }
+
+  // ---------- live Google reviews (Places API, official) ----------
+  let gReviews = null; // cached for this page view only (Google terms: no persistent caching)
+  function starsHTML(n) {
+    return Array.from({ length: 5 }, (_, k) => `<svg class="icon star ${k < n ? "full" : ""}"><use href="#i-star"/></svg>`).join("");
+  }
+  function renderGoogleReviews() {
+    const wrap = $("#g-reviews");
+    if (!wrap || !gReviews || !gReviews.length) return;
+    const g = CFG.google;
+    const fmt = new Intl.DateTimeFormat(lang === "mr" ? "mr-IN" : "en-IN", { month: "long", year: "numeric" });
+    $("#g-grid").innerHTML = gReviews.map((r, k) => {
+      const a = r.authorAttribution || {};
+      const nameHTML = a.uri ? `<a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.displayName || "")}</a>` : esc(a.displayName || "");
+      const photo = a.photoURI ? `<img src="${esc(a.photoURI)}" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">` : `<span class="g-initial">${esc((a.displayName || "?").charAt(0))}</span>`;
+      const when = r.publishTime ? fmt.format(new Date(r.publishTime)) : (r.relativePublishTimeDescription || "");
+      const text = r.originalText || r.text || "";
+      const rating = Math.round(r.rating || 0);
+      return `<figure class="g-card reveal is-visible">
+        <figcaption class="g-author">${photo}<span><strong>${nameHTML}</strong><small>${esc(when)}</small></span></figcaption>
+        <div class="stars" role="img" aria-label="${esc(ui().starsAria(num(rating)))}">${starsHTML(rating)}</div>
+        <blockquote class="g-text" id="g-text-${k}">${esc(text)}</blockquote>
+        <button type="button" class="g-more" aria-expanded="false" aria-controls="g-text-${k}" hidden>${esc(ui().readMore)}</button>
+      </figure>`;
+    }).join("");
+    wrap.hidden = false;
+    // show "read more" only where the text is actually clamped
+    $$(".g-card").forEach((card) => {
+      const tx = $(".g-text", card), btn = $(".g-more", card);
+      if (tx.scrollHeight > tx.clientHeight + 4) btn.hidden = false;
+      btn.addEventListener("click", () => {
+        const open = card.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.textContent = open ? ui().readLess : ui().readMore;
+      });
+    });
+    if (g.placeUrl) $$("#g-reviews [data-href='place']").forEach((x) => { x.href = g.placeUrl; });
+  }
+  function loadMapsApi(key) {
+    return new Promise((resolve, reject) => {
+      if (window.google && window.google.maps && window.google.maps.importLibrary) return resolve();
+      window.__suruchiMapsReady = () => resolve();
+      const s = document.createElement("script");
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&loading=async&callback=__suruchiMapsReady`;
+      s.async = true;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  async function fetchGoogleReviews() {
+    const g = CFG.google;
+    await loadMapsApi(g.apiKey);
+    const { Place } = await google.maps.importLibrary("places");
+    let id = g.placeId;
+    if (!id) {
+      const res = await Place.searchByText({ textQuery: g.searchQuery, fields: ["id"], locationBias: { lat: CFG.map.lat, lng: CFG.map.lng }, maxResultCount: 1 });
+      id = res && res.places && res.places[0] && res.places[0].id;
+      if (!id) throw new Error("place not found");
+      console.info("[Suruchi] Google Place ID (paste into config.js → google.placeId):", id);
+    }
+    const place = new Place({ id, requestedLanguage: lang === "mr" ? "mr" : "en" });
+    await place.fetchFields({ fields: ["rating", "userRatingCount", "reviews", "googleMapsURI"] });
+    if (place.rating) g.rating = place.rating;
+    if (place.userRatingCount) g.reviewCount = place.userRatingCount;
+    if (place.googleMapsURI) g.placeUrl = place.googleMapsURI;
+    const min = g.minRating || 1;
+    gReviews = (place.reviews || [])
+      .filter((r) => (r.rating || 0) >= min && (r.originalText || r.text))
+      .sort((a, b) => (b.rating || 0) - (a.rating || 0) || new Date(b.publishTime || 0) - new Date(a.publishTime || 0))
+      .slice(0, g.topReviews || 3);
+    applyConfig();
+    renderGoogleReviews();
+  }
+  function initGoogleReviews() {
+    if (!CFG.google || !CFG.google.apiKey) return; // no key → rating card + link only
+    const sec = $("#reviews");
+    const go = () => fetchGoogleReviews().catch((e) => console.warn("[Suruchi] Google reviews unavailable:", e && e.message ? e.message : e));
+    if (!("IntersectionObserver" in window)) return go();
+    const io = new IntersectionObserver((ents) => {
+      if (ents.some((en) => en.isIntersecting)) { io.disconnect(); go(); }
+    }, { rootMargin: "600px 0px" });
+    io.observe(sec);
   }
 
   // ---------- open / closed (IST) ----------
@@ -366,6 +451,7 @@
     initLightbox();
     applyLang();
     initReveal();
+    initGoogleReviews();
     setInterval(updateOpenStatus, 60 * 1000);
   }
 

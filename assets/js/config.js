@@ -63,7 +63,20 @@ window.SURUCHI_CONFIG = {
   // Update occasionally from the Google listing (last checked: 5 Dec 2026).
   google: {
     rating: 4.6,
-    reviewCount: 580
+    reviewCount: 580,
+
+    // ---- Live "top reviews" via Google Places API (official, with attribution) ----
+    // 1. Google Cloud console → enable "Maps JavaScript API" and "Places API (New)".
+    // 2. Create an API key. Restrict it: HTTP referrers = https://ashokarbad.github.io/*
+    //    (plus your custom domain if any); API restrictions = the two APIs above.
+    // 3. Paste the key below. Leave "" to just show the rating card + link.
+    apiKey: "",
+    // Optional: the Place ID (starts with "ChIJ"). If blank, it is looked up once from
+    // searchQuery and printed in the browser console so you can paste it here.
+    placeId: "",
+    searchQuery: "Suruchi Spl Misal House Cafe, Datta Mandir Road, Wakad, Pune",
+    topReviews: 3,   // how many review cards to show (Google returns up to 5)
+    minRating: 4     // only show reviews with at least this many stars
   },
 
   // Leave a link empty ("") to hide that icon.

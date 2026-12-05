@@ -47,3 +47,12 @@ python3 -m http.server 8000
 - Menu prices come from the in-store menu board (Dec 2026).
 - The logo is used exactly as supplied. Only the white area outside the round badge was made transparent.
 - All photos are real photos of the café and its food.
+
+## Google rating bar and live reviews
+- A rating bar (★ 4.6 · 580+ reviews on Google) sits at the top of the site and folds away when you scroll.
+- **Top Google reviews** load live through Google's official Places API. To switch them on, open `assets/js/config.js` → `google`:
+  1. In Google Cloud console, enable **Maps JavaScript API** and **Places API (New)** (billing must be on; Google's monthly free usage covers a small site).
+  2. Create an API key. Restrict it to **HTTP referrers** `https://ashokarbad.github.io/*` (plus any custom domain) and to those two APIs.
+  3. Paste it into `apiKey`. On first load the browser console prints the Place ID; paste it into `placeId` to skip the lookup.
+- `topReviews` (default 3) and `minRating` (default 4) control which reviews show. Reviews load only when the visitor scrolls near the section, aren't stored, and carry Google attribution plus links to the reviewer and to all reviews.
+- Without a key the site shows the rating card and a "read reviews on Google" link, as before.

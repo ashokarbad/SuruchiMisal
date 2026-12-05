@@ -95,6 +95,16 @@
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
+    <a class="topbar" href="#reviews" aria-label="Google रेटिंग ४.६, ५८०+ अभिप्राय. अभिप्राय पाहा">
+      <span class="topbar-inner">
+        <span class="tb-stars" id="tb-stars" aria-hidden="true"></span>
+        <strong class="tb-score" data-config="rating">4.6</strong>
+        <span class="tb-label" data-config="ratingLabel">Google वर ५८०+ अभिप्राय</span>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <span class="tb-cta" data-i18n="topbarRead">अभिप्राय वाचा</span>
+        <svg class="icon tb-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </span>
+    </a>
     <div class="container header-inner">
       <a class="brand" href="#home" aria-label="सुरुची — मुख्यपृष्ठ">
         <img src="assets/images/logo-160.webp" srcset="assets/images/logo-160.webp 1x, assets/images/logo-320.webp 2x" width="52" height="52" alt="सुरुची स्पे. मिसळ हाऊस कॅफे लोगो">
@@ -371,6 +381,15 @@
               </a>
             </div>
           </div>
+        </div>
+
+        <div class="g-reviews" id="g-reviews" hidden>
+          <div class="g-reviews-head">
+            <h3 data-i18n="gReviewsTitle">Google वरील निवडक अभिप्राय</h3>
+            <a class="g-all" data-href="place" href="https://maps.google.com/?cid=9486031561148016164" target="_blank" rel="noopener"><span data-i18n="gReviewsAll">सर्व अभिप्राय पाहा</span> <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="g-grid" id="g-grid" aria-live="polite"></div>
+          <p class="g-attrib">Google Maps</p>
         </div>
 
         <div class="testimonials" id="testimonials" hidden><!-- rendered from reviews-data.js --></div>

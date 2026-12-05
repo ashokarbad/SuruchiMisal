@@ -78,6 +78,9 @@ window.SURUCHI_I18N = {
     ratingText: "Read every genuine review our guests have left on Google — and do share your own experience.",
     ratingRead: "Read reviews on Google",
     ratingWrite: "Leave a review",
+    topbarRead: "Read reviews",
+    gReviewsTitle: "Top reviews on Google",
+    gReviewsAll: "See all reviews",
 
     contactKicker: "Visit us today",
     contactTitle: "Contact Us",
@@ -103,6 +106,10 @@ window.SURUCHI_I18N = {
   ui: {
     mr: {
       ask: "विचारा",
+      readMore: "आणखी वाचा",
+      readLess: "कमी दाखवा",
+      starsAria: (n) => `५ पैकी ${n} स्टार`,
+      topbarAria: (r, n) => `Google रेटिंग ${r}, ${n}+ अभिप्राय. अभिप्राय पाहा`,
       parcel: "पार्सल सुविधा उपलब्ध",
       priceNote: "दर मेन्यू बोर्डनुसार; बदलू शकतात. अचूक दरासाठी काउंटरवर विचारा.",
       all: "सर्व",
@@ -121,6 +128,10 @@ window.SURUCHI_I18N = {
     },
     en: {
       ask: "Ask",
+      readMore: "Read more",
+      readLess: "Show less",
+      starsAria: (n) => `${n} out of 5 stars`,
+      topbarAria: (r, n) => `Google rating ${r}, ${n}+ reviews. See reviews`,
       parcel: "Parcel facility available",
       priceNote: "Prices as per our menu board and subject to change. Please confirm at the counter.",
       all: "All",
